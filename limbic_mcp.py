@@ -7,12 +7,12 @@ Claude Code, Codex, Hermes, the dispatcher's own lanes — can consult the fleet
 limbic state directly instead of the dispatcher shelling the CLI on their behalf.
 
 Tools (v1):
-  limbic_state     current hormone levels, modes, persona, derived knobs
-  limbic_recommend rank candidate tasks (value/effort/lane/task_class)
-  limbic_event     fire an endocrine event (task_success, lane_failed, ...)
-  limbic_signal    post a nerve signal (optionally run the reflex arcs)
-  limbic_tick      advance decay toward set points
-  limbic_modes     mode + persona status (read-only; toggling modes stays
+  hypo_state     current hormone levels, modes, persona, derived knobs
+  hypo_recommend rank candidate tasks (value/effort/lane/task_class)
+  hypo_event     fire an endocrine event (task_success, lane_failed, ...)
+  hypo_signal    post a nerve signal (optionally run the reflex arcs)
+  hypo_tick      advance decay toward set points
+  hypo_modes     mode + persona status (read-only; toggling modes stays
                    an the dispatcher/CLI decision in v1 — see README.md)
 
 STATE: the server passes LIMBIC_STATE_DIR through to the harness CLIs.
@@ -38,7 +38,7 @@ ENDOCRINE = os.path.join(HERE, "endocrine.py")
 NERVE = os.path.join(HERE, "nerve.py")
 HORMONES = "hormones.json"
 
-SERVER_NAME = "limbic"
+SERVER_NAME = "hypothalamus"
 SERVER_VERSION = "1.0.0"
 DEFAULT_PROTOCOL = "2024-11-05"
 CALL_TIMEOUT = 60
@@ -53,7 +53,7 @@ EVENT_TYPES = [
 
 TOOLS = [
     {
-        "name": "limbic_state",
+        "name": "hypo_state",
         "description": (
             "Current LIMBIC state: hormone levels vs set points, active "
             "modes, persona, pharmacology, and the derived dispatch knobs "
@@ -64,7 +64,7 @@ TOOLS = [
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
-        "name": "limbic_recommend",
+        "name": "hypo_recommend",
         "description": (
             "Rank candidate tasks against the current limbic state. Each "
             "candidate: {name, value (0-100), effort (>0), lane, "
@@ -97,7 +97,7 @@ TOOLS = [
         },
     },
     {
-        "name": "limbic_event",
+        "name": "hypo_event",
         "description": (
             "Fire an endocrine event into the fleet's state. Events move "
             "hormone levels and per-lane trust, and append to events.jsonl. "
@@ -121,13 +121,13 @@ TOOLS = [
         },
     },
     {
-        "name": "limbic_signal",
+        "name": "hypo_signal",
         "description": (
             "Post a signal to the LIMBIC nerve bus (signals.jsonl). "
             "Optionally run the reflex arcs afterwards (run_arcs=true) so "
             "matching arcs fire immediately. Signals are fast/addressed; "
-            "hormone events are slow/broadcast — use limbic_event for "
-            "outcomes, limbic_signal for occurrences."
+            "hormone events are slow/broadcast — use hypo_event for "
+            "outcomes, hypo_signal for occurrences."
         ),
         "inputSchema": {
             "type": "object",
@@ -141,7 +141,7 @@ TOOLS = [
         },
     },
     {
-        "name": "limbic_tick",
+        "name": "hypo_tick",
         "description": (
             "Advance time decay: hormone levels drift toward their set "
             "points, expired modes/cliffs are retired, pharmacology "
@@ -151,7 +151,7 @@ TOOLS = [
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
-        "name": "limbic_modes",
+        "name": "hypo_modes",
         "description": (
             "Mode and persona status: which modes exist, which are on "
             "(with intensity/duration), the persona roster, and which "
@@ -275,12 +275,12 @@ def tool_modes(_args):
 
 
 TOOL_FUNCS = {
-    "limbic_state": tool_state,
-    "limbic_recommend": tool_recommend,
-    "limbic_event": tool_event,
-    "limbic_signal": tool_signal,
-    "limbic_tick": tool_tick,
-    "limbic_modes": tool_modes,
+    "hypo_state": tool_state,
+    "hypo_recommend": tool_recommend,
+    "hypo_event": tool_event,
+    "hypo_signal": tool_signal,
+    "hypo_tick": tool_tick,
+    "hypo_modes": tool_modes,
 }
 
 

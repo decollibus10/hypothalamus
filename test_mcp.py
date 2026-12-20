@@ -74,7 +74,7 @@ def main():
         result = resp.get("result", {})
         results.append(check(
             "initialize handshake",
-            result.get("serverInfo", {}).get("name") == "limbic"
+            result.get("serverInfo", {}).get("name") == "hypothalamus"
             and result.get("protocolVersion") == "2024-11-05",
             f"server={result.get('serverInfo')} protocol={result.get('protocolVersion')}",
         ))
@@ -87,8 +87,8 @@ def main():
         # 3. Tools list
         resp = client.request("tools/list")
         names = [t["name"] for t in resp.get("result", {}).get("tools", [])]
-        expected = ["limbic_state", "limbic_recommend", "limbic_event",
-                    "limbic_signal", "limbic_tick", "limbic_modes"]
+        expected = ["hypo_state", "hypo_recommend", "hypo_event",
+                    "hypo_signal", "hypo_tick", "hypo_modes"]
         results.append(check("tools/list", names == expected, ", ".join(names)))
 
         def call(name, arguments=None):
@@ -99,40 +99,40 @@ def main():
             return r.get("isError", False), text
 
         # 4. One call per tool
-        err, text = call("limbic_tick")
-        results.append(check("limbic_tick", not err and "levels decayed" in text,
+        err, text = call("hypo_tick")
+        results.append(check("hypo_tick", not err and "levels decayed" in text,
                              text.splitlines()[0] if text else ""))
 
-        err, text = call("limbic_state")
-        results.append(check("limbic_state",
+        err, text = call("hypo_state")
+        results.append(check("hypo_state",
                              not err and "dopamine" in text and '"levels"' in text,
                              "rendered state + JSON levels summary returned"))
 
-        err, text = call("limbic_event", {
+        err, text = call("hypo_event", {
             "type": "task_success", "lane": "ember",
             "task_class": "build", "value": 40})
-        results.append(check("limbic_event", not err and "task_success" in text,
+        results.append(check("hypo_event", not err and "task_success" in text,
                              text.splitlines()[0] if text else ""))
 
-        err, text = call("limbic_recommend", {"candidates": [
+        err, text = call("hypo_recommend", {"candidates": [
             {"name": "deep-work", "value": 50, "effort": 1,
              "lane": "ember", "task_class": "build"},
             {"name": "filing", "value": 30, "effort": 2,
              "lane": "hermes", "task_class": "research"},
         ]})
-        results.append(check("limbic_recommend",
+        results.append(check("hypo_recommend",
                              not err and "deep-work" in text and "score" in text,
                              text.splitlines()[0] if text else ""))
 
-        err, text = call("limbic_signal", {
+        err, text = call("hypo_signal", {
             "type": "lane_stall", "source": "mcp-test",
             "payload": {"lane": "test"}, "run_arcs": True})
-        results.append(check("limbic_signal",
+        results.append(check("hypo_signal",
                              not err and "run-arcs" in text,
                              "signal posted + arcs run"))
 
-        err, text = call("limbic_modes")
-        results.append(check("limbic_modes",
+        err, text = call("hypo_modes")
+        results.append(check("hypo_modes",
                              not err and "lowpower" in text and "hunter" in text,
                              "mode list + persona list returned"))
 

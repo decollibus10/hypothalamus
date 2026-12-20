@@ -1,7 +1,7 @@
-# LIMBIC — an endocrine dispatch layer for an agent fleet
+# Hypothalamus — an endocrine dispatch layer for an agent fleet
 
-LIMBIC gives an agent fleet something like a hormonal system. Not rewards —
-**state that changes how much things are worth.** A fleet running LIMBIC
+Hypothalamus gives an agent fleet something like a hormonal system. Not rewards —
+**state that changes how much things are worth.** A fleet running Hypothalamus
 chases what has been surprisingly good, trusts lanes that keep landing,
 gets stressed and narrows focus when work stalls, tires, rests, and —
 overnight or whenever its human goes quiet — *dreams*: it replays the
@@ -54,14 +54,14 @@ Candidates are JSON: `{name, lane, task_class, value, novelty, effort}`.
 The dispatcher reads state + recommendations **before** spawning, and
 logs an outcome event **when work lands, blocks, stalls, or dies**.
 
-LIMBIC ships in **Observe mode**: recommendations are advisory and logged;
+Hypothalamus ships in **Observe mode**: recommendations are advisory and logged;
 the dispatcher may override, with the reason logged. Enforce mode (where
 recovery mode can actually suppress new starts) is a separate, explicit
 decision by the fleet's owner. Full protocol: [SPEC.md](SPEC.md).
 
 ## Modes — states with a dial and an off-switch
 
-A state is only a disorder without a dial and an off-switch. LIMBIC's
+A state is only a disorder without a dial and an off-switch. Hypothalamus's
 modes layer gives every state both — an intensity (0–100), a duration
 (it always auto-expires), and hard bounds in code:
 
@@ -128,7 +128,7 @@ source and cited in the output:
   exhaustion moment, or the reset itself if pace allows.
 - **Codex pool windows** — parsed from `~/MEMORY.md` (next shared
   ChatGPT+Codex pool reset; ChatGPT Pro access end).
-- **Dated cliff list** — the LIMBIC cliff-event batch table in
+- **Dated cliff list** — the Hypothalamus cliff-event batch table in
   `~/workspace/demo-project/AUDIT.md`: label, deadline (ET)
   and stakes verbatim, hours-to recomputed against the run clock.
 
@@ -185,3 +185,7 @@ Runtime state is **not** versioned: `hormones.json`, `events.jsonl`,
 program. The engine regenerates `hormones.json` at set points on first
 run, so a fresh clone is runnable immediately. (`test-output.txt` *is*
 tracked — it's the proof the dynamics work.)
+
+## License
+
+Hypothalamus is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Noncommercial use only. The full terms, including the Required Notice, are in the LICENSE file.

@@ -1,6 +1,6 @@
-# LIMBIC — Endocrine Dispatch Layer: Spec
+# Hypothalamus — Endocrine Dispatch Layer: Spec
 
-LIMBIC is a state layer that sits between the dispatcher (the dispatcher) and the
+Hypothalamus is a state layer that sits between the dispatcher (the dispatcher) and the
 agent fleet. It does not do work and it does not spawn anything. It keeps a
 small set of hormone-like signals that rise and fall with what the fleet
 actually experiences, and turns those signals into dispatch knobs: which
@@ -85,14 +85,14 @@ stored last-tick timestamp; `state` and `recommend` tick implicitly.
 1. **Before spawning lanes:** run `endocrine.py state` and
    `endocrine.py recommend candidates.json`. The candidate list is the
    tasks under consideration, each `{name, lane, task_class, value,
-   novelty, effort}`. LIMBIC returns them scored and ranked with a one-line
+   novelty, effort}`. Hypothalamus returns them scored and ranked with a one-line
    reason each.
 2. **When a lane lands, blocks, stalls, or dies:** log the matching event
    with the value that was predicted at dispatch time.
 3. **OBSERVE mode first (current mode):** recommendations are advisory.
    the dispatcher may override any ranking, but the override and its reason are
    logged as a note in the run's own report, so the dream pass can see
-   where the model disagreed with the dispatcher. LIMBIC never blocks a
+   where the model disagreed with the dispatcher. Hypothalamus never blocks a
    dispatch in Observe mode.
 4. **Enforce mode** — where recovery mode actually suppresses new starts
    and rankings bind — begins only when the operator approves it explicitly.
@@ -121,7 +121,7 @@ Idle detection reads the last user-message timestamp; the dream job runs
 `dream.py` once per idle window, never back-to-back. Manual runs are
 always safe: `python3 dream.py [--dry-run]`.
 
-## Modes (the LIMBIC layer)
+## Modes (the Hypothalamus layer)
 
 A state is only a *disorder* when it has no dial and no off-switch.
 Modes are fleet states named after human ones, each rebuilt as a state
@@ -304,7 +304,7 @@ like mode expiries.
 refused, a dose that would cross it is trimmed); dependence and
 withdrawal are automatic state consequences, never opt-in; all level
 effects clamp to 0–100 and sensitivities to 0.40–1.60, like everything
-else in LIMBIC. Evidence: `demo/pharma_test.py` →
+else in Hypothalamus. Evidence: `demo/pharma_test.py` →
 `demo/pharma-test-output.txt` (five behaviors + interactions, 21
 checks, throwaway state).
 
@@ -397,7 +397,7 @@ the body reporting where its own limbs are, **from on-disk records
 only — no network probing in v1**, with one exception: the Flipper
 RF limb is probed live through `flipper.py`'s own status route
 (PnP enumeration over the remote host SSH), because no on-disk record can
-settle its presence. Limbs: the LIMBIC state itself
+settle its presence. Limbs: the Hypothalamus state itself
 (event count, last tick, levels, recovery flag), heartbeat freshness
 (`heartbeat.md`), the fleet claims board
 (`~/workspace/fleet-ops/claims/ACTIVE.md`), the reflex queue, the
@@ -481,7 +481,7 @@ throwaway state).
 
 ## Deployment
 
-LIMBIC runs as **one canonical state plus code satellites** (full record:
+Hypothalamus runs as **one canonical state plus code satellites** (full record:
 `DEPLOY.md`, Dec 18, 2026).
 
 - **Canonical state:** the live `hormones.json` / `events.jsonl` on the dispatcher's
