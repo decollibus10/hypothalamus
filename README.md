@@ -1,7 +1,7 @@
-# LIMBIC — an endocrine dispatch layer for an agent fleet
+# Hypothalamus — an endocrine dispatch layer for an agent fleet
 
-LIMBIC gives an agent fleet something like a hormonal system. Not rewards —
-**state that changes how much things are worth.** A fleet running LIMBIC
+Hypothalamus gives an agent fleet something like a hormonal system. Not rewards —
+**state that changes how much things are worth.** A fleet running Hypothalamus
 chases what has been surprisingly good, trusts lanes that keep landing,
 gets stressed and narrows focus when work stalls, tires, rests, and —
 overnight or whenever its human goes quiet — *dreams*: it replays the
@@ -10,6 +10,28 @@ day's outcomes and slowly retunes its own sensitivities.
 It is a dispatch layer, not a worker. It never spawns, sends, or spends.
 It advises the dispatcher (for example, an agent orchestrator) with scored, ranked,
 explained recommendations — and it keeps receipts for every feeling.
+
+## Upgrade from LIMBIC
+
+Hypothalamus is the public edition of the LIMBIC engine. The model is the same:
+seven signals, the same dispatch rules, the same modes, pharmacology and dreaming.
+What changed is the packaging and the public-facing surface:
+
+- **Name and MCP tools.** The project is now Hypothalamus. The MCP server is
+  `hypothalamus`, and its tools are `hypo_state`, `hypo_recommend`, `hypo_event`,
+  `hypo_signal`, `hypo_tick` and `hypo_modes` (were `limbic_*`). The
+  `LIMBIC_STATE_DIR` variable and the state file names are unchanged, so existing
+  state directories still work.
+- **Public-ready.** Personal paths and owner-specific workspace references are
+  replaced with generic examples, and an `.env.example` shows the expected settings.
+- **Secret scan before push.** `scripts/pre_push_secret_scan.py` and
+  `scripts/install-hooks.sh` add a pre-push check so keys do not reach git history.
+- **Tests in the repo.** `test_run.py` checks the dynamics and `test_mcp.py` checks
+  the MCP protocol (11 checks). Both run from a fresh clone.
+- **Clear license.** PolyForm Noncommercial 1.0.0 (see License below).
+
+What did not change: the engine. This edition does not claim new performance
+numbers. The shipped tests are the evidence, and `test-output.txt` records a run.
 
 ## The hormone model
 
@@ -54,14 +76,14 @@ Candidates are JSON: `{name, lane, task_class, value, novelty, effort}`.
 The dispatcher reads state + recommendations **before** spawning, and
 logs an outcome event **when work lands, blocks, stalls, or dies**.
 
-LIMBIC ships in **Observe mode**: recommendations are advisory and logged;
+Hypothalamus ships in **Observe mode**: recommendations are advisory and logged;
 the dispatcher may override, with the reason logged. Enforce mode (where
 recovery mode can actually suppress new starts) is a separate, explicit
 decision by the fleet's owner. Full protocol: [SPEC.md](SPEC.md).
 
 ## Modes — states with a dial and an off-switch
 
-A state is only a disorder without a dial and an off-switch. LIMBIC's
+A state is only a disorder without a dial and an off-switch. Hypothalamus's
 modes layer gives every state both — an intensity (0–100), a duration
 (it always auto-expires), and hard bounds in code:
 
@@ -128,7 +150,7 @@ source and cited in the output:
   exhaustion moment, or the reset itself if pace allows.
 - **Codex pool windows** — parsed from `~/MEMORY.md` (next shared
   ChatGPT+Codex pool reset; ChatGPT Pro access end).
-- **Dated cliff list** — the LIMBIC cliff-event batch table in
+- **Dated cliff list** — the Hypothalamus cliff-event batch table in
   `~/workspace/demo-project/AUDIT.md`: label, deadline (ET)
   and stakes verbatim, hours-to recomputed against the run clock.
 
@@ -185,3 +207,7 @@ Runtime state is **not** versioned: `hormones.json`, `events.jsonl`,
 program. The engine regenerates `hormones.json` at set points on first
 run, so a fresh clone is runnable immediately. (`test-output.txt` *is*
 tracked — it's the proof the dynamics work.)
+
+## License
+
+Hypothalamus is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Noncommercial use only. The full terms, including the Required Notice, are in the LICENSE file.

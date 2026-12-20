@@ -1,6 +1,6 @@
-# LIMBIC MCP server — registration guide
+# Hypothalamus MCP server — registration guide
 
-`limbic_mcp.py` (this folder) exposes the LIMBIC harness as an MCP server
+`limbic_mcp.py` (this folder) exposes the Hypothalamus harness as an MCP server
 over stdio: stdlib-only Python, no SDK, no network listener. Any MCP-capable
 agent can now consult the fleet's limbic state directly — read levels,
 rank candidate work, fire outcome events, post nerve signals — instead of
@@ -10,12 +10,12 @@ The dispatcher shelling `endocrine.py` / `nerve.py` on its behalf.
 
 | Tool | What it does |
 |---|---|
-| `limbic_state` | Hormone levels, modes, persona, knobs, lane trust (+ JSON levels summary) |
-| `limbic_recommend` | Rank candidate tasks `{name, value, effort, lane, task_class}` against current state |
-| `limbic_event` | Fire an endocrine event (`task_success`, `lane_failed`, `cliff_projected`, `dose`, …) |
-| `limbic_signal` | Post a nerve signal; optional `run_arcs` to fire reflex arcs immediately |
-| `limbic_tick` | Advance decay toward set points (the heartbeat cron normally does this) |
-| `limbic_modes` | Mode + persona status (read-only — toggling modes stays an the dispatcher/CLI decision in v1) |
+| `hypo_state` | Hormone levels, modes, persona, knobs, lane trust (+ JSON levels summary) |
+| `hypo_recommend` | Rank candidate tasks `{name, value, effort, lane, task_class}` against current state |
+| `hypo_event` | Fire an endocrine event (`task_success`, `lane_failed`, `cliff_projected`, `dose`, …) |
+| `hypo_signal` | Post a nerve signal; optional `run_arcs` to fire reflex arcs immediately |
+| `hypo_tick` | Advance decay toward set points (the heartbeat cron normally does this) |
+| `hypo_modes` | Mode + persona status (read-only — toggling modes stays an the dispatcher/CLI decision in v1) |
 
 Test proof: `python3 test_mcp.py` — a real MCP client handshake + one call
 per tool against a throwaway state dir. 11/11 checks passed Dec 18, 2026;
@@ -94,10 +94,10 @@ with the verified format.
 
 ## Etiquette for agents using it
 
-- Read `limbic_state` (or let the heartbeat tick) before a dispatch
-  decision; call `limbic_recommend` instead of guessing rankings.
-- Report outcomes honestly with `limbic_event` — a landed lane that never
+- Read `hypo_state` (or let the heartbeat tick) before a dispatch
+  decision; call `hypo_recommend` instead of guessing rankings.
+- Report outcomes honestly with `hypo_event` — a landed lane that never
   fires `lane_landed` starves the trust table, and a failed lane that
   never fires `lane_failed` corrupts it.
-- Nerves react, hormones decide: occurrences go to `limbic_signal`,
-  outcomes go to `limbic_event`.
+- Nerves react, hormones decide: occurrences go to `hypo_signal`,
+  outcomes go to `hypo_event`.
