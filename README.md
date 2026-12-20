@@ -11,6 +11,28 @@ It is a dispatch layer, not a worker. It never spawns, sends, or spends.
 It advises the dispatcher (for example, an agent orchestrator) with scored, ranked,
 explained recommendations — and it keeps receipts for every feeling.
 
+## Upgrade from LIMBIC
+
+Hypothalamus is the public edition of the LIMBIC engine. The model is the same:
+seven signals, the same dispatch rules, the same modes, pharmacology and dreaming.
+What changed is the packaging and the public-facing surface:
+
+- **Name and MCP tools.** The project is now Hypothalamus. The MCP server is
+  `hypothalamus`, and its tools are `hypo_state`, `hypo_recommend`, `hypo_event`,
+  `hypo_signal`, `hypo_tick` and `hypo_modes` (were `limbic_*`). The
+  `LIMBIC_STATE_DIR` variable and the state file names are unchanged, so existing
+  state directories still work.
+- **Public-ready.** Personal paths and owner-specific workspace references are
+  replaced with generic examples, and an `.env.example` shows the expected settings.
+- **Secret scan before push.** `scripts/pre_push_secret_scan.py` and
+  `scripts/install-hooks.sh` add a pre-push check so keys do not reach git history.
+- **Tests in the repo.** `test_run.py` checks the dynamics and `test_mcp.py` checks
+  the MCP protocol (11 checks). Both run from a fresh clone.
+- **Clear license.** PolyForm Noncommercial 1.0.0 (see License below).
+
+What did not change: the engine. This edition does not claim new performance
+numbers. The shipped tests are the evidence, and `test-output.txt` records a run.
+
 ## The hormone model
 
 Seven signals. Each has a **level** (0–100), a **set point** it decays
